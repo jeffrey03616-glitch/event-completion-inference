@@ -1,0 +1,9 @@
+arm,group,n_items,correct_all_four,correct_any,consistent_label
+BASE,A,100,39,69,70
+BASE,B,100,97,98,99
+BASE,C,100,96,96,100
+BASE,D,100,99,99,100
+STOP,A,100,87,95,92
+STOP,B,100,97,99,98
+STOP,C,100,96,97,99
+STOP,D,100,99,99,100

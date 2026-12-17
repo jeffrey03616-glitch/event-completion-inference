@@ -1,0 +1,190 @@
+---
+format: typst
+execute:
+  echo: false
+  warning: false
+  cache: false
+knitr:
+  opts_chunk:
+    dev: pdf
+---
+
+```{r}
+#| label: pair-responses
+d <- read.csv("../data/historical.csv", colClasses = "character")
+runs <- c("R3.1", "R3.2", "R5.1", "R5.2")
+keys <- c(A = "False", B = "True", C = "Unknown", D = "True")
+groups <- names(keys)
+d$group <- substr(d$item_id, 1, 1)
+stopifnot(nrow(d) == 3200, !anyNA(d),
+          !anyDuplicated(d[c("run", "arm", "item_id")]),
+          all(d$answer %in% unique(keys)),
+          all(d$target == keys[d$group]), setequal(d$run, runs),
+          setequal(d$arm, c("BASE", "STOP")),
+          all(table(d$run, d$arm, d$group) == 100),
+          length(unique(d$item_id)) == 400)
+p <- merge(subset(d, arm == "BASE"), subset(d, arm == "STOP"),
+           by = c("run", "group", "item_id", "target"), suffixes = c(".b", ".s"))
+stopifnot(nrow(p) == 1600, all(p$row.b == p$row.s))
+p$b <- p$answer.b == p$target
+p$s <- p$answer.s == p$target
+a <- subset(p, group == "A")
+uf <- subset(a, answer.b == "Unknown" & answer.s == "False")
+gain <- sum(!p$b & p$s)
+loss <- sum(p$b & !p$s)
+n_stable <- sum(tapply(a$s, a$item_id, all))
+stopifnot(sum(a$answer.b == "True" & a$answer.s == "False") == 1,
+          sum(a$answer.b == "False" & a$answer.s == "True") == 1,
+          sum(a$answer.b != a$answer.s) == nrow(uf) + 2, loss == 1)
+fmt <- function(n) format(n, big.mark = ",", trim = TRUE)
+shift <- function(x) sprintf("%d → %d", sum(x$b), sum(x$s))
+# Only fixed schema values, controlled identifiers and numerical counts enter tables.
+typeset_rows <- function(header, rows, widths, aligns) {
+  cells <- function(z) paste0("[", z, "]", collapse = ", ")
+  cat("\n```{=typst}\n#gridtable((", widths, "), (", aligns, "),\n",
+      "table.header(", cells(header), "),\n", sep = "")
+  for (row in rows) cat(cells(row), ",\n", sep = "")
+  cat(")\n```\n\n")
+}
+```
+
+```{=typst}
+#set document(title: "Event completion inference | Historical evidence worksheet")
+#let ink = rgb("#172F42")
+#let teal = rgb("#00675E")
+#let muted = rgb("#475E6F")
+#let light = rgb("#BDCDD2")
+#let mono(body) = text(font: "DejaVu Sans Mono", size: 8.4pt, fill: muted, body)
+#set page(
+  paper: "us-letter", margin: (x: 0.76in, top: 0.88in, bottom: 0.83in),
+  numbering: none,
+  header: [
+    #mono[EVENT COMPLETION INFERENCE] #h(1fr) #mono[HISTORICAL EVIDENCE / R3 + R5]
+    #v(-3pt)
+    #line(length: 100%, stroke: 0.6pt + teal)
+  ],
+  footer: [
+    #line(length: 100%, stroke: 0.4pt + light)
+    #v(-4pt)
+    #mono[PRIVATE WORKSHEET  /  data/historical.csv] #h(1fr)
+    #mono[Records only   •   #context counter(page).display("1 / 1", both: true)]
+  ],
+)
+#set text(font: "Libertinus Serif", size: 12.2pt, fill: ink)
+#set par(justify: false, leading: 0.64em, spacing: 10pt)
+#let title(x) = block(above: 0pt, below: 10pt)[#text(size: 25pt, weight: "bold", x)]
+#let part(x) = block(above: 19pt, below: 8pt)[#text(size: 15pt, weight: "bold", fill: teal, x)]
+#let gridtable(widths, aligns, ..cells) = block(above: 7pt, below: 8pt)[
+  #set text(size: 11.6pt)
+  #show table.cell.where(y: 0): it => text(weight: "bold", fill: teal, it)
+  #table(
+    columns: widths,
+    align: aligns,
+    stroke: (x, y) => (bottom: if y == 0 {0.8pt + teal} else {0.35pt + light}),
+    inset: (x: 4pt, y: 7pt),
+    ..cells
+  )
+]
+#let notearea(question, n) = block(above: 14pt)[
+  #text(weight: "bold", fill: teal)[Your interpretation] #h(4pt) #question
+  #for _ in range(n) {
+    block(above: 19pt, below: 0pt)[#line(length: 100%, stroke: 0.35pt + light)]
+  }
+]
+#title[How often did each prompt match the key?]
+```
+
+**BASE** asks what follows from the stated facts within one episode. **STOP** adds a default assumption. If an event stops or is interrupted and the premise does not mention a restart, assume the event did not resume in that episode.
+
+```{=typst}
+#part[Four conditions in the original benchmark]
+#gridtable((0.61fr, 1.55fr, 1.76fr, 0.85fr), (left, left, left, left),
+  table.header([Group], [What is judged?], [Context], [Target]),
+  [A], [Goal reached], [Interruption], [False],
+  [B], [Activity occurred], [Interruption], [True],
+  [C], [Goal reached], [Outcome unspecified], [Unknown],
+  [D], [Activity occurred], [Outcome unspecified], [True],
+)
+```
+
+Each group contains 100 items from Ma and Miyao (2026). The target is the published label. Readers may disagree about whether an interruption rules out later completion.
+
+```{=typst}
+#part[Matches per 100 items in each group]
+```
+
+```{r}
+#| label: score-table
+#| results: asis
+rows <- lapply(runs, function(i) {
+  x <- p[p$run == i, ]
+  c(i, vapply(groups, function(g) shift(x[x$group == g, ]), ""),
+    shift(x), sum(!x$b & x$s), sum(x$b & !x$s))
+})
+typeset_rows(c("Run", groups, "Total / 400", "Gains", "Losses"), rows,
+             "0.85fr,1fr,1fr,1fr,1fr,1.4fr,0.77fr,0.8fr",
+             "left,center,center,center,center,center,right,right")
+```
+
+Read each arrow as **BASE → STOP**. A gain means only STOP matched the key. A loss means only BASE matched. The four presentations produced **`r gain` gains** and **`r loss` loss** across `r fmt(nrow(p))` paired positions.
+
+**Repeated measurements.** R3 and R5 each used two arrangements of the same `r length(unique(d$item_id))` items. The `r fmt(nrow(d))` answers came from `r length(unique(d$form))` batches. Repeating an item does not create an independent example.
+
+```{=typst}
+#notearea([Which condition matters most for the overall change? Why?], 6)
+```
+
+```{=typst}
+#pagebreak()
+#title[What changed in Group A?]
+```
+
+Each prompt was used four times on the same 100 Group A items. Their published target is False. Both True and Unknown count as misses, but only True asserts that the goal was reached.
+
+```{r}
+#| label: label-distribution
+#| results: asis
+labels <- c("True", "False", "Unknown")
+rows <- lapply(labels, function(label) {
+  b <- sum(a$answer.b == label)
+  s <- sum(a$answer.s == label)
+  c(label, b, s, if (b == s) "0" else sprintf("%+d", s - b))
+})
+typeset_rows(c("Judgment", "BASE / 400", "STOP / 400", "Net change"), rows,
+             "1.1fr,1fr,1fr,1fr", "left,right,right,right")
+```
+
+**Paired changes.** `r nrow(uf)` answers moved from Unknown to False across `r length(unique(uf$item_id))` distinct items. The two other changes went in opposite directions. One True became False and one False became True. Under STOP, `r n_stable` of the 100 items matched the key in every presentation.
+
+```{=typst}
+#part[Two traces from the second arrangement of R5]
+```
+
+```{r}
+#| label: traces
+#| results: asis
+traces <- lapply(c("A_002", "A_083"), function(id) {
+  x <- subset(a, run == "R5.2" & item_id == id)
+  stopifnot(nrow(x) == 1)
+  c(gsub("_", "\\_", id, fixed = TRUE), x$target, x$answer.b, x$answer.s,
+    paste(x$form.b, x$form.s, sep = " / "), x$row.b)
+})
+typeset_rows(c("Item", "Target", "BASE", "STOP", "Forms, BASE / STOP", "Row"),
+             traces, "0.8fr,0.8fr,1fr,1fr,1.8fr,0.6fr", "left,left,left,left,left,right")
+```
+
+Filter the source CSV by run and item ID. Each form identifies one batch. The row gives the position of the item within that batch.
+
+```{=typst}
+#part[What remains untested?]
+```
+
+The historical model build is unknown. All items had been seen before. These records cannot establish why responses changed or whether the same prompt transfers unchanged across frontier and small reasoning models.
+
+```{=typst}
+#notearea([What evidence could separate a change in label choice from a change in how a model interprets the event?], 3)
+#part[Sources and further reading]
+#set text(size: 9.4pt, fill: muted)
+#set par(leading: 0.42em, spacing: 5pt)
+#bibliography("references.bib", title: none, full: true, style: "chicago-author-date")
+```

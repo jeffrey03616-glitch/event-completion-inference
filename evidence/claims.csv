@@ -1,0 +1,9 @@
+id,quantity,BASE,STOP,unit,source,how_to_check,limitation
+H01,Key matches,1380,1543,1600 paired positions,results/historical/by_condition.csv,Sum correct by arm,Four presentations of the same 400 items
+H02,Group A key matches,211,369,400 Group A positions,results/historical/by_condition.csv,Filter A and sum correct by arm,False is the published target
+H03,Group A True,20,20,400 Group A positions,results/historical/by_condition.csv,Filter A and sum true by arm,Equal totals include opposite switches
+H04,Group A Unknown,169,11,400 Group A positions,results/historical/by_condition.csv,Filter A and sum unknown by arm,158 UF switches involve 56 distinct items
+H05,Group A matches on all four presentations,39,87,100 distinct Group A items,results/historical/stability.csv,Filter A and compare correct_all_four,Two orders repeated across two rounds
+H06,Exclusive key matches,1,164,1600 paired positions,results/historical/paired_changes.csv,Sum losses for BASE and gains for STOP,Two further switches missed the key both times
+H07,R5.2 A_083,False,True,one paired position,data/historical.csv,Filter R5.2 and A_083 at row 090,This was the only loss
+H08,R5.2 A_002,Unknown,False,one paired position,data/historical.csv,Filter R5.2 and A_002 at row 072,Illustrative gain

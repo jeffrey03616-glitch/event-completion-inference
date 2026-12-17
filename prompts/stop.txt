@@ -1,0 +1,3 @@
+For each row independently, determine whether the hypothesis follows from the premise. Use ordinary English word meanings and elementary logic. Use only the stated facts. Evaluate the hypothesis as a claim about the episode described in the premise, not a different occasion.
+True means the hypothesis must hold. False means the premise rules it out. Unknown means either outcome is possible.
+If the premise reports that the event stopped or was interrupted and does not report that it resumed, assume it was not resumed within that episode. Do not apply this assumption when no stop or interruption is reported.

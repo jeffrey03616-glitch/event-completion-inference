@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 526" width="1000" height="526" role="img" aria-labelledby="title desc">
+<title id="title">Group A. False answers rose by 158. True answers stayed at 20.</title>
+<desc id="desc">BASE had 211 False, 169 Unknown, 20 True. STOP had 369 False, 11 Unknown, 20 True. Each prompt covers 400 judgments on the same 100 items, with two orders in each of two rounds.</desc>
+<rect width="1000" height="526" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="35" y="38" font-size="16" font-weight="700" fill="#006e64" text-anchor="start">GROUP A   /   INTERRUPTED ACCOMPLISHMENTS</text>
+<text x="35" y="81" font-size="31" font-weight="700" fill="#162e45" text-anchor="start">False answers rose by 158. True answers stayed at 20.</text>
+<text x="35" y="130" font-size="16" font-weight="700" fill="#465c70" text-anchor="start">Answer</text>
+<text x="225" y="130" font-size="16" font-weight="700" fill="#465c70" text-anchor="end">Prompt</text>
+<text x="850" y="130" font-size="16" font-weight="700" fill="#465c70" text-anchor="end">Count</text>
+<text x="965" y="130" font-size="16" font-weight="700" fill="#465c70" text-anchor="end">Share</text>
+<text x="258" y="130" font-size="16" font-weight="400" fill="#465c70" text-anchor="middle">0%</text>
+<path d="M258 145 V466" stroke="#dce4e9"/>
+<text x="382" y="130" font-size="16" font-weight="400" fill="#465c70" text-anchor="middle">25%</text>
+<path d="M382 145 V466" stroke="#dce4e9"/>
+<text x="506" y="130" font-size="16" font-weight="400" fill="#465c70" text-anchor="middle">50%</text>
+<path d="M506 145 V466" stroke="#dce4e9"/>
+<text x="630" y="130" font-size="16" font-weight="400" fill="#465c70" text-anchor="middle">75%</text>
+<path d="M630 145 V466" stroke="#dce4e9"/>
+<text x="754" y="130" font-size="16" font-weight="400" fill="#465c70" text-anchor="middle">100%</text>
+<path d="M754 145 V466" stroke="#dce4e9"/>
+<path d="M35 145 H965" stroke="#dce4e9"/>
+<text x="35" y="192" font-size="23" font-weight="700" fill="#162e45" text-anchor="start">False</text>
+<text x="35" y="220" font-size="17" font-weight="400" fill="#465c70" text-anchor="start">Net +158</text>
+<text x="225" y="186" font-size="16" font-weight="700" fill="#61718a" text-anchor="end">BASE</text>
+<rect x="258" y="168" width="261.64" height="24" fill="#61718a"/>
+<text x="850" y="187" font-size="21" font-weight="700" fill="#162e45" text-anchor="end">211</text>
+<text x="965" y="187" font-size="20" font-weight="400" fill="#465c70" text-anchor="end">52.75%</text>
+<text x="225" y="223" font-size="16" font-weight="700" fill="#006e64" text-anchor="end">STOP</text>
+<rect x="258" y="205" width="457.56" height="24" fill="#006e64"/>
+<text x="850" y="224" font-size="21" font-weight="700" fill="#162e45" text-anchor="end">369</text>
+<text x="965" y="224" font-size="20" font-weight="400" fill="#465c70" text-anchor="end">92.25%</text>
+<path d="M35 252 H965" stroke="#dce4e9"/>
+<text x="35" y="299" font-size="23" font-weight="700" fill="#162e45" text-anchor="start">Unknown</text>
+<text x="35" y="327" font-size="17" font-weight="400" fill="#465c70" text-anchor="start">Net −158</text>
+<text x="225" y="293" font-size="16" font-weight="700" fill="#61718a" text-anchor="end">BASE</text>
+<rect x="258" y="275" width="209.56" height="24" fill="#61718a"/>
+<text x="850" y="294" font-size="21" font-weight="700" fill="#162e45" text-anchor="end">169</text>
+<text x="965" y="294" font-size="20" font-weight="400" fill="#465c70" text-anchor="end">42.25%</text>
+<text x="225" y="330" font-size="16" font-weight="700" fill="#006e64" text-anchor="end">STOP</text>
+<rect x="258" y="312" width="13.64" height="24" fill="#006e64"/>
+<text x="850" y="331" font-size="21" font-weight="700" fill="#162e45" text-anchor="end">11</text>
+<text x="965" y="331" font-size="20" font-weight="400" fill="#465c70" text-anchor="end">2.75%</text>
+<path d="M35 359 H965" stroke="#dce4e9"/>
+<text x="35" y="406" font-size="23" font-weight="700" fill="#162e45" text-anchor="start">True</text>
+<text x="35" y="434" font-size="17" font-weight="400" fill="#465c70" text-anchor="start">Net 0</text>
+<text x="225" y="400" font-size="16" font-weight="700" fill="#61718a" text-anchor="end">BASE</text>
+<rect x="258" y="382" width="24.80" height="24" fill="#61718a"/>
+<text x="850" y="401" font-size="21" font-weight="700" fill="#162e45" text-anchor="end">20</text>
+<text x="965" y="401" font-size="20" font-weight="400" fill="#465c70" text-anchor="end">5.00%</text>
+<text x="225" y="437" font-size="16" font-weight="700" fill="#006e64" text-anchor="end">STOP</text>
+<rect x="258" y="419" width="24.80" height="24" fill="#006e64"/>
+<text x="850" y="438" font-size="21" font-weight="700" fill="#162e45" text-anchor="end">20</text>
+<text x="965" y="438" font-size="20" font-weight="400" fill="#465c70" text-anchor="end">5.00%</text>
+<path d="M35 466 H965" stroke="#dce4e9"/>
+<text x="35" y="500" font-size="17" font-weight="400" fill="#465c70" text-anchor="start">Each prompt covers 400 judgments on the same 100 items, with two orders in each of two rounds.</text>
+</g>
+</svg>
